@@ -1,9 +1,4 @@
-# Cathode sizing for a small argon Hall effect thruster
-
-Calculation files for the MSc thesis "Testing and Thermionic Cathode
-Development for an Argon Hall Effect Thruster" (Cranfield University, 2026,
-Y. Andiyappan, supervisor Dr E. Grustan-Gutierrez).
-
+# Cathode sizing for argon Hall effect thruster
 ## Files
 
 | File | What it does | Thesis chapter |
@@ -11,9 +6,9 @@ Y. Andiyappan, supervisor Dr E. Grustan-Gutierrez).
 | `cathode_sizing.m` | Sizing tool: all the calculations below in one MATLAB script | 4, 5, 6 |
 | `Bare_W_Filament_Calculator.xlsx` | Bare tungsten filament: temperature, heater power, current and voltage | 4, 6 |
 | `thoriated tungsten sizing and calculation.xlsx` | Phase-2 thoriated-tungsten filament sizing (sheet `Phase2_Calc`) | 4, 6 |
-| `Langmuir_Sheet(1).xlsx` | Collector current and emission plateaus of the cathode test rig | 6 |
+| `Langmuir_Sheet.xlsx` | Collector current and emission plateaus of the cathode test rig | 6 |
 | `Hollow_Cathode_Design_Sizing_Tool_UPDATED.xlsx` | Hollow cathode sizing, validation cases and argon design | 5 |
-| `components list.xlsx` | Full list of bought components | Appendix C |
+| `components_list.xlsx` | Full list of bought components | Appendix C |
 
 ## What the tool is for
 
@@ -78,6 +73,21 @@ and flags any limit that is exceeded.
 To skip the figures or the validation cases, set `opt.figures` or
 `opt.validation` to `false` in Section 1.
 
+**Changing inputs without editing the file.** Give the new values when you
+call the tool, as name-value pairs using the names from Section 1. Any input
+you do not give keeps its value from Section 1:
+
+```matlab
+cathode_sizing('fil.I_em', 0.8)                          % more emission
+cathode_sizing('fil.d', 0.3e-3, 'fil.L', 0.10)           % different wire
+cathode_sizing('lim.heater_I', 5, 'lim.pin_I', 8)        % other supply/pins
+cathode_sizing('hc.P_d', 200, 'hc.V_d', 250)             % other thruster power
+r = cathode_sizing('fil.I_em', 0.8, 'opt.figures', false);
+```
+
+Each changed input is printed at the top of the output. A misspelt name
+stops the tool with a message naming it.
+
 ## What the model assumes
 
 - Emission follows the Richardson-Dushman law with published constants
@@ -92,3 +102,4 @@ To skip the figures or the validation cases, set `opt.figures` or
 - The results are a starting point for a test, not a substitute for one.
   Always raise the heater current slowly, at constant current, and watch
   the emission and pressure.
+
